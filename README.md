@@ -82,22 +82,6 @@ padaria_online/
 `-- README.md                # este guia
 ```
 
-## Publicar o código no GitHub
-
-1. Crie uma conta em https://github.com/ (caso ainda não tenha).
-2. Crie um repositório vazio, por exemplo `padaria-online-django`.
-3. Na pasta do projeto, execute os comandos abaixo, substituindo `SEU-USUARIO` pelo nome da sua conta:
-
-```bash
-git init
-git add .
-git commit -m "Projeto inicial Padaria Online com Django"
-git branch -M main
-git remote add origin https://github.com/SEU-USUARIO/padaria-online-django.git
-git push -u origin main
-```
-
-4. Copie a URL do repositório publicado e coloque-a no campo indicado no relatório PDF.
 
 ## Hospedagem opcional do site
 
