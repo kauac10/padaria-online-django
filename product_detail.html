@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} | Pão & Prosa{% endblock %}
+{% block content %}
+<section class="container detail-wrap"><a class="back-link" href="{% url 'loja:product_list' %}">← Voltar ao cardápio</a><div class="detail-grid"><div class="detail-art art-{{ product.category }}"><span>{{ product.icon }}</span></div><div class="detail-copy"><span class="kicker">{{ product.get_category_display }}</span><h1>{{ product.name }}</h1><p>{{ product.description }}</p><strong class="detail-price">R$ {{ product.price|floatformat:2 }}</strong><form method="post" action="{% url 'loja:cart_add' product.id %}" class="detail-form">{% csrf_token %}<label>Quantidade<input type="number" name="quantity" value="1" min="1" max="99"></label><button class="button button-dark" type="submit">Adicionar a sacola →</button></form><p class="detail-hint">Você escolhe entre retirar na padaria ou solicitar entrega na finalização.</p></div></div></section>
+{% endblock %}

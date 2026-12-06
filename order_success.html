@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Pedido recebido | Pão & Prosa{% endblock %}
+{% block content %}
+<section class="container success-wrap"><div class="success-icon">✓</div><span class="kicker">PEDIDO REGISTRADO</span><h1>Obrigado, {{ order.customer_name }}!</h1><p>Seu pedido foi enviado para a padaria. Guarde o código abaixo para consulta.</p><div class="order-code">{{ order.code }}</div><div class="success-card"><div><span>Forma de recebimento</span><strong>{{ order.get_delivery_type_display }}</strong></div><div><span>Total dos produtos</span><strong>R$ {{ order.total|floatformat:2 }}</strong></div><div><span>Status</span><strong>{{ order.get_status_display }}</strong></div></div><h2>Itens do pedido</h2>{% for item in order.items.all %}<div class="success-item"><span>{{ item.quantity }}x {{ item.product_name }}</span><strong>R$ {{ item.subtotal|floatformat:2 }}</strong></div>{% endfor %}<a class="button button-dark" href="{% url 'loja:product_list' %}">Voltar ao cardápio</a></section>
+{% endblock %}

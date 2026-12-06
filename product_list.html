@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Cardapio | Pão & Prosa{% endblock %}
+{% block content %}
+<section class="page-intro"><div class="container"><span class="kicker">ESCOLHA SEUS FAVORITOS</span><h1>Nosso cardápio</h1><p>Produtos preparados com cuidado para acompanhar seus melhores momentos.</p></div></section>
+<section class="container catalog-section"><form class="filters" method="get"><label class="search-box"><span>⌕</span><input type="search" name="q" value="{{ query }}" placeholder="Buscar um produto..."></label><select name="categoria" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option>{% for value,label in categories %}<option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button class="button button-dark" type="submit">Filtrar</button></form><div class="catalog-meta"><span>{{ products|length }} produto(s) encontrado(s)</span><span>Preços em reais (R$)</span></div><div class="product-grid">{% for product in products %}{% include 'loja/_product_card.html' %}{% empty %}<div class="empty-state"><strong>Nenhum produto encontrado.</strong><p>Tente mudar o termo da busca ou a categoria.</p><a href="{% url 'loja:product_list' %}" class="text-link">Limpar filtros</a></div>{% endfor %}</div></section>
+{% endblock %}

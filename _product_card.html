@@ -1,0 +1,4 @@
+<article class="product-card">
+  <a class="product-art art-{{ product.category }}" href="{% url 'loja:product_detail' product.slug %}"><span>{{ product.icon }}</span>{% if product.is_featured %}<small class="tag">Mais pedido</small>{% endif %}</a>
+  <div class="product-info"><p class="eyebrow">{{ product.get_category_display }}</p><h3><a href="{% url 'loja:product_detail' product.slug %}">{{ product.name }}</a></h3><p class="product-description">{{ product.description|truncatechars:76 }}</p><div class="product-bottom"><strong>R$ {{ product.price|floatformat:2 }}</strong><form method="post" action="{% url 'loja:cart_add' product.id %}">{% csrf_token %}<input type="hidden" name="quantity" value="1"><button class="add-button" type="submit" aria-label="Adicionar {{ product.name }}">+</button></form></div></div>
+</article>
